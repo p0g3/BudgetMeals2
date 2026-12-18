@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:BudgetMeals"
+             x:Class="BudgetMeals.StatsPage"
+             Shell.NavBarIsVisible="False"
+             Shell.TabBarIsVisible="False"
+             BackgroundColor="{DynamicResource TBg}">
+    <Grid RowDefinitions="*,Auto">
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Padding="20,44,20,20" Spacing="14">
+                <Label Text="‹ Назад" FontSize="16" FontAttributes="Bold" TextColor="{DynamicResource TAccent}">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnBackTapped" />
+                    </Label.GestureRecognizers>
+                </Label>
+                <Label Text="Моя статистика" FontSize="28" FontAttributes="Bold" TextColor="{DynamicResource TInk}" />
+                <Label x:Name="WhoLabel" TextColor="{DynamicResource TInkSoft}" />
+
+                <Border BackgroundColor="#2E7D32" StrokeThickness="0" Padding="20">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="24" />
+                    </Border.StrokeShape>
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Итог с начала" FontSize="13" TextColor="#C8E6C9" />
+                        <Label x:Name="ResultLabel" FontSize="32" FontAttributes="Bold" TextColor="White" />
+                        <Grid ColumnDefinitions="*,*,*" Margin="0,8,0,0">
+                            <VerticalStackLayout>
+                                <Label Text="Старт" FontSize="12" TextColor="#C8E6C9" />
+                                <Label x:Name="StartLabel" FontSize="16" FontAttributes="Bold" TextColor="White" />
+                            </VerticalStackLayout>
+                            <VerticalStackLayout Grid.Column="1">
+                                <Label Text="Сейчас" FontSize="12" TextColor="#C8E6C9" />
+                                <Label x:Name="NowLabel" FontSize="16" FontAttributes="Bold" TextColor="White" />
+                            </VerticalStackLayout>
+                            <VerticalStackLayout Grid.Column="2">
+                                <Label Text="За неделю" FontSize="12" TextColor="#C8E6C9" />
+                                <Label x:Name="WeekLabel" FontSize="16" FontAttributes="Bold" TextColor="White" />
+                            </VerticalStackLayout>
+                        </Grid>
+                        <Label x:Name="GrossLabel" FontSize="13" TextColor="#C8E6C9" Margin="0,6,0,0" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border BackgroundColor="{DynamicResource TCard}" StrokeThickness="0" Padding="16">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="24" />
+                    </Border.StrokeShape>
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="Записать вес" FontSize="17" FontAttributes="Bold" TextColor="{DynamicResource TInk}" />
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                            <Entry x:Name="WeightInput" Placeholder="Вес, кг (например 68,5)" Keyboard="Numeric" TextColor="{DynamicResource TInk}" />
+                            <DatePicker x:Name="WeightDate" Grid.Column="1" TextColor="{DynamicResource TInk}" />
+                        </Grid>
+                        <Button Text="Записать" HeightRequest="48" CornerRadius="24" BackgroundColor="#2E7D32"
+                                TextColor="White" FontAttributes="Bold" Clicked="OnAddWeight" />
+                        <Label x:Name="InfoLabel" FontSize="13" TextColor="{DynamicResource TAccent}" IsVisible="False" />
+                        <Label x:Name="ErrorLabel" FontSize="13" TextColor="{DynamicResource TDanger}" IsVisible="False" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border BackgroundColor="{DynamicResource TCard}" StrokeThickness="0" Padding="16">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="24" />
+                    </Border.StrokeShape>
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="График веса" FontSize="17" FontAttributes="Bold" TextColor="{DynamicResource TInk}" />
+                        <GraphicsView x:Name="Chart" HeightRequest="180" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border BackgroundColor="{DynamicResource TCard}" StrokeThickness="0" Padding="16">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="24" />
+                    </Border.StrokeShape>
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Моя цель" FontSize="17" FontAttributes="Bold" TextColor="{DynamicResource TInk}" />
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                            <Entry x:Name="TargetInput" Placeholder="Желаемый вес, кг" Keyboard="Numeric" TextColor="{DynamicResource TInk}" />
+                            <Button Grid.Column="1" Text="Сохранить" HeightRequest="44" CornerRadius="22" Padding="16,0"
+                                    BackgroundColor="{DynamicResource TBg}" TextColor="{DynamicResource TAccent}" FontAttributes="Bold" Clicked="OnSaveTarget" />
+                        </Grid>
+                        <Label x:Name="TargetInfo" FontSize="14" TextColor="{DynamicResource TInk}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Label Text="Все записи" FontSize="18" FontAttributes="Bold" TextColor="{DynamicResource TInk}" Margin="2,6,0,0" />
+                <Label x:Name="EmptyLabel" Text="Пока нет записей. Добавь первую, чтобы начать отслеживать результат." FontSize="13" TextColor="{DynamicResource TInkMuted}" />
+                <VerticalStackLayout x:Name="EntriesLayout" Spacing="8">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate>
+                            <Border BackgroundColor="{DynamicResource TCard}" StrokeThickness="0" Padding="14,10">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="16" />
+                                </Border.StrokeShape>
+                                <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="12">
+                                    <VerticalStackLayout VerticalOptions="Center">
+                                        <Label Text="{Binding KgText}" FontSize="17" FontAttributes="Bold" TextColor="{DynamicResource TInk}" />
+                                        <Label Text="{Binding DateText}" FontSize="12" TextColor="{DynamicResource TInkMuted}" />
+                                    </VerticalStackLayout>
+                                    <Label Grid.Column="1" Text="{Binding DeltaText}" FontSize="15" FontAttributes="Bold"
+                                           TextColor="{Binding DeltaColor}" VerticalOptions="Center" />
+                                    <Button Grid.Column="2" Text="✕" WidthRequest="40" HeightRequest="40" CornerRadius="20" Padding="0"
+                                            BackgroundColor="{DynamicResource TBg}" TextColor="{DynamicResource TDanger}" Clicked="OnDeleteWeight" />
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+        <local:NavBar Grid.Row="1" Active="Profile" />
+    </Grid>
+</ContentPage>

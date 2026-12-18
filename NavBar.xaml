@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BudgetMeals.NavBar">
+    <Border BackgroundColor="{DynamicResource TCard}" Stroke="{DynamicResource TLineBrush}" StrokeThickness="1" Padding="4,8,4,14">
+        <Border.StrokeShape>
+            <RoundRectangle CornerRadius="22,22,0,0" />
+        </Border.StrokeShape>
+        <Grid ColumnDefinitions="*,*,*,*,*">
+            <VerticalStackLayout Grid.Column="0" Spacing="2" Padding="0,2">
+                <Label Text="🍽" FontSize="21" HorizontalTextAlignment="Center" />
+                <Label x:Name="NavLabel1" Text="Меню" FontSize="10" HorizontalTextAlignment="Center" />
+                <VerticalStackLayout.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnHome" />
+                </VerticalStackLayout.GestureRecognizers>
+            </VerticalStackLayout>
+            <VerticalStackLayout Grid.Column="1" Spacing="2" Padding="0,2">
+                <Label Text="🥘" FontSize="21" HorizontalTextAlignment="Center" />
+                <Label x:Name="NavLabel2" Text="Блюда" FontSize="10" HorizontalTextAlignment="Center" />
+                <VerticalStackLayout.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnDishes" />
+                </VerticalStackLayout.GestureRecognizers>
+            </VerticalStackLayout>
+            <VerticalStackLayout Grid.Column="2" Spacing="2" Padding="0,2">
+                <Label Text="🛒" FontSize="21" HorizontalTextAlignment="Center" />
+                <Label x:Name="NavLabel3" Text="Корзина" FontSize="10" HorizontalTextAlignment="Center" />
+                <VerticalStackLayout.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnShopping" />
+                </VerticalStackLayout.GestureRecognizers>
+            </VerticalStackLayout>
+            <VerticalStackLayout Grid.Column="3" Spacing="2" Padding="0,2">
+                <Label Text="🏪" FontSize="21" HorizontalTextAlignment="Center" />
+                <Label x:Name="NavLabel4" Text="Умная корзина" FontSize="9" LineBreakMode="NoWrap" HorizontalTextAlignment="Center" />
+                <VerticalStackLayout.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnSettings" />
+                </VerticalStackLayout.GestureRecognizers>
+            </VerticalStackLayout>
+            <VerticalStackLayout Grid.Column="4" Spacing="2" Padding="0,2">
+                <Label Text="👤" FontSize="21" HorizontalTextAlignment="Center" />
+                <Label x:Name="NavLabel5" Text="Профиль" FontSize="10" HorizontalTextAlignment="Center" />
+                <VerticalStackLayout.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnProfile" />
+                </VerticalStackLayout.GestureRecognizers>
+            </VerticalStackLayout>
+        </Grid>
+    </Border>
+</ContentView>

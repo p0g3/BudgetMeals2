@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:BudgetMeals"
+             x:Class="BudgetMeals.DishesPage"
+             Shell.NavBarIsVisible="False"
+             Shell.TabBarIsVisible="False"
+             BackgroundColor="{DynamicResource TBg}">
+    <Grid RowDefinitions="*,Auto">
+        <Grid Grid.Row="0">
+            <ScrollView>
+                <VerticalStackLayout Padding="20,44,20,20" Spacing="12">
+                    <Label Text="Выбери блюдо" FontSize="28" FontAttributes="Bold" TextColor="{DynamicResource TInk}" />
+                    <Label Text="Нажми на блюдо и поставь его в меню на любой день" TextColor="{DynamicResource TInkSoft}" />
+                    <Label x:Name="StatusLabel" TextColor="{DynamicResource TAccent}" FontAttributes="Bold" IsVisible="False" />
+
+                    <FlexLayout x:Name="FilterFlex" Wrap="Wrap" Margin="0,6,0,0" />
+                    <Label x:Name="CountLabel" FontSize="12" TextColor="{DynamicResource TInkMuted}" />
+
+                    <VerticalStackLayout x:Name="DishesLayout" Spacing="10">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate>
+                                <Border BackgroundColor="{DynamicResource TCard}" StrokeThickness="0" Padding="14">
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="20" />
+                                    </Border.StrokeShape>
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnDishTapped" />
+                                    </Border.GestureRecognizers>
+                                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                                        <Border BackgroundColor="{DynamicResource TBadge}" StrokeThickness="0" WidthRequest="60" HeightRequest="60"
+                                                VerticalOptions="Start">
+                                            <Border.StrokeShape>
+                                                <RoundRectangle CornerRadius="18" />
+                                            </Border.StrokeShape>
+                                            <Label Text="{Binding Emoji}" FontSize="32" HorizontalOptions="Center" VerticalOptions="Center" />
+                                        </Border>
+                                        <VerticalStackLayout Grid.Column="1" Spacing="2">
+                                            <Label Text="{Binding Name}" FontSize="16" FontAttributes="Bold" TextColor="{DynamicResource TInk}" />
+                                            <Label Text="{Binding MealText}" FontSize="12" TextColor="{DynamicResource TAccent}" FontAttributes="Bold" />
+                                            <Label Text="{Binding VegText}" FontSize="12" TextColor="{DynamicResource TAccent}" />
+                                            <Label Text="{Binding MacroText}" FontSize="12" TextColor="{DynamicResource TInk}" />
+                                            <Label Text="{Binding IngText}" FontSize="12" TextColor="{DynamicResource TInkMuted}" />
+                                        </VerticalStackLayout>
+                                        <VerticalStackLayout Grid.Column="2" Spacing="2" HorizontalOptions="End">
+                                            <Label Text="{Binding PriceText}" FontSize="15" FontAttributes="Bold" TextColor="{DynamicResource TDanger}" HorizontalTextAlignment="End" />
+                                            <Label Text="{Binding KcalText}" FontSize="11" TextColor="{DynamicResource TInkMuted}" HorizontalTextAlignment="End" />
+                                        </VerticalStackLayout>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </ScrollView>
+
+            <Border x:Name="PickPanel" IsVisible="False" VerticalOptions="End" BackgroundColor="{DynamicResource TCard}"
+                    Stroke="{DynamicResource TLineBrush}" StrokeThickness="1" Padding="20,18,20,18" MaximumHeightRequest="560">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="26,26,0,0" />
+                </Border.StrokeShape>
+                <ScrollView>
+                    <VerticalStackLayout Spacing="10">
+                        <Label x:Name="PickTitle" FontSize="19" FontAttributes="Bold" TextColor="{DynamicResource TInk}" />
+                        <Label x:Name="PickRecipe" FontSize="14" TextColor="{DynamicResource TInkSoft}" />
+                        <Button Text="▶  Видео-рецепт (Rutube)" HeightRequest="42" CornerRadius="21" BackgroundColor="{DynamicResource TCard}"
+                                TextColor="{DynamicResource TDanger}" BorderColor="#D32F2F" BorderWidth="1" Clicked="OnVideoClicked" />
+                        <Label x:Name="PickHint" TextColor="{DynamicResource TInk}" FontAttributes="Bold" />
+                        <FlexLayout x:Name="DayFlex" Wrap="Wrap" />
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                            <Button Text="Поставить в меню" HeightRequest="50" CornerRadius="25" BackgroundColor="#2E7D32"
+                                    TextColor="White" FontAttributes="Bold" Clicked="OnConfirmPick" />
+                            <Button Grid.Column="1" Text="Отмена" HeightRequest="50" CornerRadius="25" BackgroundColor="{DynamicResource TBg}"
+                                    TextColor="{DynamicResource TDanger}" Padding="20,0" Clicked="OnCancelPick" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </ScrollView>
+            </Border>
+        </Grid>
+        <local:NavBar Grid.Row="1" Active="Dishes" />
+    </Grid>
+</ContentPage>

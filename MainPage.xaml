@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:BudgetMeals"
+             x:Class="BudgetMeals.MainPage"
+             Shell.NavBarIsVisible="False"
+             Shell.TabBarIsVisible="False"
+             BackgroundColor="{DynamicResource TBg}">
+    <Grid RowDefinitions="*,Auto">
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Padding="20,44,20,20" Spacing="14">
+
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                    <Border BackgroundColor="{DynamicResource TCard}" StrokeThickness="0" WidthRequest="50" HeightRequest="50">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="25" />
+                        </Border.StrokeShape>
+                        <Grid>
+                            <Label x:Name="AvatarLabel" FontSize="27" HorizontalOptions="Center" VerticalOptions="Center" />
+                            <Image x:Name="AvatarImage" Aspect="AspectFill" IsVisible="False" />
+                        </Grid>
+                    </Border>
+                    <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                        <Label x:Name="GreetLabel" FontSize="20" FontAttributes="Bold" TextColor="{DynamicResource TInk}" />
+                        <Label Text="Твоё меню на неделю" FontSize="13" TextColor="{DynamicResource TInkMuted}" />
+                    </VerticalStackLayout>
+                    <Label Grid.Column="2" Text="Сменить" TextColor="{DynamicResource TAccent}" FontAttributes="Bold" VerticalOptions="Center">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnSwitchProfile" />
+                        </Label.GestureRecognizers>
+                    </Label>
+                </Grid>
+
+                <Border BackgroundColor="#2E7D32" StrokeThickness="0" Padding="22">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="28" />
+                    </Border.StrokeShape>
+                    <VerticalStackLayout Spacing="6">
+                        <Label x:Name="SubLabel" TextColor="#C8E6C9" FontSize="14" />
+                        <Label x:Name="CostLabel" TextColor="White" FontSize="38" FontAttributes="Bold" />
+                        <Label x:Name="DetailLabel" TextColor="#C8E6C9" FontSize="14" />
+                        <ProgressBar x:Name="BudgetBar" ProgressColor="#FFFFFF" Margin="0,8,0,0" />
+                        <Label x:Name="BudgetLine" TextColor="White" FontSize="14" FontAttributes="Bold" />
+                        <Label x:Name="KcalLine" TextColor="#C8E6C9" FontSize="13" />
+                        <Label x:Name="WarningLabel" TextColor="#FFCDD2" FontSize="13" IsVisible="False" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                    <Border Grid.Column="0" BackgroundColor="#D32F2F" StrokeThickness="0" Padding="16">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="22" />
+                        </Border.StrokeShape>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnOpenShopping" />
+                        </Border.GestureRecognizers>
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="🛒" FontSize="26" />
+                            <Label Text="Корзина" TextColor="White" FontSize="17" FontAttributes="Bold" />
+                            <Label x:Name="PositionsLabel" TextColor="#FFCDD2" FontSize="13" />
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Column="1" BackgroundColor="{DynamicResource TCard}" StrokeThickness="0" Padding="16">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="22" />
+                        </Border.StrokeShape>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnOpenDishes" />
+                        </Border.GestureRecognizers>
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="🥘" FontSize="26" />
+                            <Label Text="Выбрать блюдо" TextColor="{DynamicResource TInk}" FontSize="17" FontAttributes="Bold" />
+                            <Label Text="поставь своё в меню" TextColor="{DynamicResource TInkMuted}" FontSize="13" />
+                        </VerticalStackLayout>
+                    </Border>
+                </Grid>
+
+                <Border x:Name="NutritionCard" BackgroundColor="{DynamicResource TCard}" StrokeThickness="0" Padding="16">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="22" />
+                    </Border.StrokeShape>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnOpenNutrition" />
+                    </Border.GestureRecognizers>
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                        <Label Text="📊" FontSize="28" VerticalOptions="Center" />
+                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                            <Label Text="Калории и БЖУ" FontSize="17" FontAttributes="Bold" TextColor="{DynamicResource TInk}" />
+                            <Label Text="по всему рациону, дням и приёмам пищи" FontSize="13" TextColor="{DynamicResource TInkMuted}" />
+                        </VerticalStackLayout>
+                        <Label Grid.Column="2" Text="›" FontSize="24" TextColor="{DynamicResource TAccent}" VerticalOptions="Center" />
+                    </Grid>
+                </Border>
+
+                <Label Text="Меню на неделю" FontSize="20" FontAttributes="Bold" TextColor="{DynamicResource TInk}" Margin="2,6,0,0" />
+                <Label Text="Нажми на день, чтобы увидеть продукты и рецепт" FontSize="13" TextColor="{DynamicResource TInkMuted}" Margin="2,-8,0,0" />
+
+                <VerticalStackLayout x:Name="DaysLayout" Spacing="12">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate>
+                            <Border BackgroundColor="{DynamicResource TCard}" StrokeThickness="0" Padding="16">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="22" />
+                                </Border.StrokeShape>
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnDayTapped" />
+                                </Border.GestureRecognizers>
+                                <VerticalStackLayout Spacing="8">
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <Label Text="{Binding DayName}" FontSize="18" FontAttributes="Bold" TextColor="{DynamicResource TAccent}" />
+                                        <Label Grid.Column="1" Text="{Binding TotalText}" FontSize="18" FontAttributes="Bold" TextColor="{DynamicResource TDanger}" />
+                                    </Grid>
+                                    <VerticalStackLayout BindableLayout.ItemsSource="{Binding Lines}" Spacing="8">
+                                        <BindableLayout.ItemTemplate>
+                                            <DataTemplate>
+                                                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                                                    <Label Text="{Binding Emoji}" FontSize="24" VerticalOptions="Center" />
+                                                    <Label Grid.Column="1" Text="{Binding Text}" FontSize="15" TextColor="{DynamicResource TInk}" VerticalOptions="Center" />
+                                                    <Label Grid.Column="2" Text="{Binding CostText}" FontSize="13" TextColor="{DynamicResource TInkMuted}" VerticalOptions="Center" />
+                                                </Grid>
+                                            </DataTemplate>
+                                        </BindableLayout.ItemTemplate>
+                                    </VerticalStackLayout>
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <Label Text="{Binding Summary}" FontSize="12" TextColor="{DynamicResource TInkMuted}" />
+                                        <Label Grid.Column="1" Text="Рецепты ›" FontSize="12" FontAttributes="Bold" TextColor="{DynamicResource TAccent}" />
+                                    </Grid>
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+
+                <Label x:Name="HintLabel" Text="★ блюдо, которое ты выбрал сам" FontSize="12" TextColor="{DynamicResource TInkMuted}" IsVisible="False" />
+
+                <Button Text="Другой вариант меню" HeightRequest="50" CornerRadius="25" BackgroundColor="#2E7D32"
+                        TextColor="White" FontAttributes="Bold" Clicked="OnAnotherClicked" />
+                <Button x:Name="ResetButton" Text="Сбросить мои замены" HeightRequest="50" CornerRadius="25"
+                        BackgroundColor="{DynamicResource TCard}" TextColor="{DynamicResource TDanger}" IsVisible="False" Clicked="OnResetOverrides" />
+                <Label Text="Стоимость по дням считается по расходу продуктов, а корзина по упаковкам (яйца десятками, молоко литрами), поэтому суммы могут немного отличаться."
+                       FontSize="11" TextColor="{DynamicResource TInkMuted}" />
+                <Label Text="Цены в приложении примерные, это учебный проект." FontSize="12" TextColor="{DynamicResource TInkMuted}"
+                       HorizontalOptions="Center" />
+            </VerticalStackLayout>
+        </ScrollView>
+        <Border x:Name="BackHint" Grid.Row="0" IsVisible="False" VerticalOptions="End" HorizontalOptions="Center"
+                Margin="0,0,0,16" Padding="18,10" BackgroundColor="#E61B2A1F" StrokeThickness="0">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="18" />
+            </Border.StrokeShape>
+            <Label Text="Нажми «назад» ещё раз, чтобы выйти" TextColor="White" FontSize="13" />
+        </Border>
+        <local:NavBar Grid.Row="1" Active="Home" />
+    </Grid>
+</ContentPage>

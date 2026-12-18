@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:BudgetMeals"
+             x:Class="BudgetMeals.DayPage"
+             Shell.NavBarIsVisible="False"
+             Shell.TabBarIsVisible="False"
+             BackgroundColor="{DynamicResource TBg}">
+    <Grid RowDefinitions="*,Auto">
+        <Grid Grid.Row="0">
+            <ScrollView>
+                <VerticalStackLayout Padding="20,44,20,20" Spacing="14">
+                    <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="8">
+                        <Label Text="‹ Назад" FontSize="16" FontAttributes="Bold" TextColor="{DynamicResource TAccent}" VerticalOptions="Center">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnBackTapped" />
+                            </Label.GestureRecognizers>
+                        </Label>
+                        <Button x:Name="PrevButton" Grid.Column="2" Text="‹" WidthRequest="44" HeightRequest="40" CornerRadius="20"
+                                Padding="0" BackgroundColor="{DynamicResource TCard}" TextColor="{DynamicResource TAccent}" FontSize="20" Clicked="OnPrevDay" />
+                        <Button x:Name="NextButton" Grid.Column="3" Text="›" WidthRequest="44" HeightRequest="40" CornerRadius="20"
+                                Padding="0" BackgroundColor="{DynamicResource TCard}" TextColor="{DynamicResource TAccent}" FontSize="20" Clicked="OnNextDay" />
+                    </Grid>
+
+                    <Border BackgroundColor="#2E7D32" StrokeThickness="0" Padding="20">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="24" />
+                        </Border.StrokeShape>
+                        <VerticalStackLayout Spacing="4">
+                            <Label x:Name="DayTitle" FontSize="28" FontAttributes="Bold" TextColor="White" />
+                            <Label x:Name="DayTotal" FontSize="22" FontAttributes="Bold" TextColor="#FFFFFF" />
+                            <Label x:Name="DayPeople" FontSize="13" TextColor="#C8E6C9" />
+                            <Label x:Name="DayKcal" FontSize="13" TextColor="#C8E6C9" />
+                            <Label x:Name="DayNutri" FontSize="13" FontAttributes="Bold" TextColor="#FFFFFF" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Label Text="Продукты можно заменить (⇄) или убрать (✕) в каждом блюде." FontSize="12" TextColor="{DynamicResource TInkMuted}" />
+                    <Label x:Name="ErrorLabel" TextColor="{DynamicResource TDanger}" IsVisible="False" />
+
+                    <VerticalStackLayout x:Name="MealsLayout" Spacing="14">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate>
+                                <Border BackgroundColor="{DynamicResource TCard}" StrokeThickness="0" Padding="16">
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="24" />
+                                    </Border.StrokeShape>
+                                    <VerticalStackLayout Spacing="10">
+                                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                                            <Border BackgroundColor="{DynamicResource TBadge}" StrokeThickness="0" WidthRequest="56" HeightRequest="56"
+                                                    VerticalOptions="Start">
+                                                <Border.StrokeShape>
+                                                    <RoundRectangle CornerRadius="18" />
+                                                </Border.StrokeShape>
+                                                <Label Text="{Binding Emoji}" FontSize="30" HorizontalOptions="Center" VerticalOptions="Center" />
+                                            </Border>
+                                            <VerticalStackLayout Grid.Column="1" Spacing="2">
+                                                <Label Text="{Binding MealName}" FontSize="12" FontAttributes="Bold" TextColor="{DynamicResource TAccent}" />
+                                                <Label Text="{Binding DishName}" FontSize="18" FontAttributes="Bold" TextColor="{DynamicResource TInk}" />
+                                                <Label Text="{Binding VegText}" FontSize="12" TextColor="{DynamicResource TAccent}" />
+                                            </VerticalStackLayout>
+                                            <Label Grid.Column="2" Text="{Binding CostText}" FontSize="16" FontAttributes="Bold" TextColor="{DynamicResource TDanger}" />
+                                        </Grid>
+
+                                        <Border IsVisible="{Binding HasNutri}" BackgroundColor="{DynamicResource TBg}" StrokeThickness="0" Padding="10,8">
+                                            <Border.StrokeShape>
+                                                <RoundRectangle CornerRadius="12" />
+                                            </Border.StrokeShape>
+                                            <Label Text="{Binding NutriText}" FontSize="13" TextColor="{DynamicResource TInk}" />
+                                        </Border>
+
+                                        <Label Text="ЧТО КУПИТЬ" FontSize="12" FontAttributes="Bold" TextColor="{DynamicResource TInkMuted}" Margin="0,4,0,0" />
+                                        <VerticalStackLayout BindableLayout.ItemsSource="{Binding Ingredients}" Spacing="6">
+                                            <BindableLayout.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Grid ColumnDefinitions="Auto,*,Auto,Auto,Auto" ColumnSpacing="6">
+                                                        <Label Text="{Binding Emoji}" FontSize="20" VerticalOptions="Center" />
+                                                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                                                            <Label Text="{Binding Name}" FontSize="15" TextColor="{DynamicResource TInk}">
+                                                                <Label.Triggers>
+                                                                    <DataTrigger TargetType="Label" Binding="{Binding IsRemoved}" Value="True">
+                                                                        <Setter Property="TextDecorations" Value="Strikethrough" />
+                                                                        <Setter Property="Opacity" Value="0.5" />
+                                                                    </DataTrigger>
+                                                                </Label.Triggers>
+                                                            </Label>
+                                                            <Label Text="{Binding StateText}" IsVisible="{Binding HasState}" FontSize="11" TextColor="{DynamicResource TInkMuted}" />
+                                                        </VerticalStackLayout>
+                                                        <VerticalStackLayout Grid.Column="2" VerticalOptions="Center" Margin="0,0,4,0">
+                                                            <Label Text="{Binding QtyText}" FontSize="14" FontAttributes="Bold" TextColor="{DynamicResource TInk}" HorizontalTextAlignment="End" />
+                                                            <Label Text="{Binding CostText}" FontSize="11" TextColor="{DynamicResource TInkMuted}" HorizontalTextAlignment="End" />
+                                                        </VerticalStackLayout>
+                                                        <HorizontalStackLayout Grid.Column="3" Spacing="4" VerticalOptions="Center">
+                                                            <Button Text="⇄" IsVisible="{Binding CanEdit}" WidthRequest="34" HeightRequest="34" CornerRadius="17" Padding="0"
+                                                                    FontSize="15" BackgroundColor="{DynamicResource TChip}" TextColor="{DynamicResource TAccent}" Clicked="OnReplaceIngredient" />
+                                                            <Button Text="✕" IsVisible="{Binding CanEdit}" WidthRequest="34" HeightRequest="34" CornerRadius="17" Padding="0"
+                                                                    FontSize="14" BackgroundColor="{DynamicResource TBg}" TextColor="{DynamicResource TDanger}" Clicked="OnRemoveIngredient" />
+                                                            <Button Text="↺" IsVisible="{Binding CanRestore}" WidthRequest="34" HeightRequest="34" CornerRadius="17" Padding="0"
+                                                                    FontSize="16" BackgroundColor="{DynamicResource TBg}" TextColor="{DynamicResource TAccent}" Clicked="OnRestoreIngredient" />
+                                                        </HorizontalStackLayout>
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </BindableLayout.ItemTemplate>
+                                        </VerticalStackLayout>
+
+                                        <Label Text="КАК ГОТОВИТЬ" FontSize="12" FontAttributes="Bold" TextColor="{DynamicResource TInkMuted}" Margin="0,6,0,0" />
+                                        <Label Text="{Binding Recipe}" FontSize="15" TextColor="{DynamicResource TInk}" />
+
+                                        <Button Text="▶  Смотреть видео-рецепт (Rutube)" HeightRequest="46" CornerRadius="23" BackgroundColor="#D32F2F"
+                                                TextColor="White" FontAttributes="Bold" Clicked="OnVideoClicked" />
+                                    </VerticalStackLayout>
+                                </Border>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </ScrollView>
+
+            <Border x:Name="ReplacePanel" IsVisible="False" VerticalOptions="End" BackgroundColor="{DynamicResource TCard}"
+                    Stroke="{DynamicResource TLineBrush}" StrokeThickness="1" Padding="18" MaximumHeightRequest="520">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="26,26,0,0" />
+                </Border.StrokeShape>
+                <ScrollView>
+                    <VerticalStackLayout Spacing="10">
+                        <Label x:Name="ReplaceTitle" FontSize="18" FontAttributes="Bold" TextColor="{DynamicResource TInk}" />
+                        <Label Text="Количество в граммах останется тем же." FontSize="12" TextColor="{DynamicResource TInkMuted}" />
+                        <Grid x:Name="CandidatesGrid" ColumnSpacing="8" RowSpacing="8" />
+                        <Button Text="Отмена" HeightRequest="46" CornerRadius="23" BackgroundColor="{DynamicResource TBg}"
+                                TextColor="{DynamicResource TDanger}" Clicked="OnCancelReplace" />
+                    </VerticalStackLayout>
+                </ScrollView>
+            </Border>
+        </Grid>
+        <local:NavBar Grid.Row="1" Active="Home" />
+    </Grid>
+</ContentPage>

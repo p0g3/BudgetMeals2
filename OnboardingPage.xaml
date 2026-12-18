@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BudgetMeals.OnboardingPage"
+             Shell.NavBarIsVisible="False"
+             Shell.TabBarIsVisible="False"
+             BackgroundColor="{DynamicResource TBg}">
+    <Grid RowDefinitions="Auto,*,Auto" Padding="20,44,20,20" RowSpacing="14">
+
+        <VerticalStackLayout Grid.Row="0" Spacing="8">
+            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                <Label Text="‹ Назад" FontSize="16" FontAttributes="Bold" TextColor="{DynamicResource TAccent}" VerticalOptions="Center">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnTopBack" />
+                    </Label.GestureRecognizers>
+                </Label>
+                <VerticalStackLayout Grid.Column="1" HorizontalOptions="Center">
+                    <Label x:Name="ProfileLabel" FontSize="11" TextColor="{DynamicResource TInkMuted}" HorizontalTextAlignment="Center" />
+                    <Label x:Name="StepTitle" FontAttributes="Bold" FontSize="16" TextColor="{DynamicResource TInk}" HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+                <Label x:Name="StepCount" Grid.Column="2" FontSize="13" TextColor="{DynamicResource TInkMuted}" VerticalOptions="Center" />
+            </Grid>
+            <Grid x:Name="ProgressGrid" ColumnSpacing="4" HeightRequest="5" />
+        </VerticalStackLayout>
+
+        <ScrollView Grid.Row="1">
+            <Grid>
+                <!-- 1. Магазин и регион -->
+                <VerticalStackLayout x:Name="Step1" Spacing="12">
+                    <Label Text="Где будешь покупать продукты?" FontSize="28" FontAttributes="Bold" TextColor="{DynamicResource TInk}" />
+                    <Label Text="Подберём блюда под цены твоего магазина" TextColor="{DynamicResource TInkSoft}" />
+                    <FlexLayout x:Name="StoreFlex" Wrap="Wrap" Margin="0,8,0,0" />
+                    <Label Text="Твой регион" FontSize="18" FontAttributes="Bold" TextColor="{DynamicResource TInk}" Margin="0,8,0,0" />
+                    <Button x:Name="DetectButton" Text="📍 Определить регион автоматически" HeightRequest="46" CornerRadius="23"
+                            BackgroundColor="{DynamicResource TChip}" TextColor="{DynamicResource TAccent}" FontAttributes="Bold" Clicked="OnDetectRegion" />
+                    <Label x:Name="RegionStatus" FontSize="13" TextColor="{DynamicResource TInkMuted}" />
+                    <FlexLayout x:Name="RegionFlex" Wrap="Wrap" />
+                    <Label Text="Цены по магазинам и регионам условные: это коэффициенты к средним ценам, а не данные с сайтов магазинов. Цену любого своего продукта можно указать вручную в корзине."
+                           FontSize="12" TextColor="{DynamicResource TInkMuted}" />
+                </VerticalStackLayout>
+
+                <!-- 2. Состав -->
+                <VerticalStackLayout x:Name="Step2" Spacing="12" IsVisible="False">
+                    <Label Text="Для кого готовим?" FontSize="28" FontAttributes="Bold" TextColor="{DynamicResource TInk}" />
+                    <Border BackgroundColor="{DynamicResource TCard}" StrokeThickness="0" Padding="16">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="20" />
+                        </Border.StrokeShape>
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Взрослые" HorizontalOptions="Center" TextColor="{DynamicResource TInkSoft}" />
+                            <Grid ColumnDefinitions="*,Auto,*" HorizontalOptions="Center" ColumnSpacing="24">
+                                <Button Text="−" WidthRequest="52" HeightRequest="52" CornerRadius="26" FontSize="24" Padding="0"
+                                        BackgroundColor="{DynamicResource TChip}" TextColor="{DynamicResource TAccent}" Clicked="OnAdultsMinus" />
+                                <Label x:Name="AdultsLabel" Grid.Column="1" FontSize="38" FontAttributes="Bold"
+                                       TextColor="{DynamicResource TAccent}" VerticalOptions="Center" />
+                                <Button Text="+" Grid.Column="2" WidthRequest="52" HeightRequest="52" CornerRadius="26" FontSize="24" Padding="0"
+                                        BackgroundColor="{DynamicResource TChip}" TextColor="{DynamicResource TAccent}" Clicked="OnAdultsPlus" />
+                            </Grid>
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border BackgroundColor="{DynamicResource TCard}" StrokeThickness="0" Padding="16">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="20" />
+                        </Border.StrokeShape>
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Дети" HorizontalOptions="Center" TextColor="{DynamicResource TInkSoft}" />
+                            <Grid ColumnDefinitions="*,Auto,*" HorizontalOptions="Center" ColumnSpacing="24">
+                                <Button Text="−" WidthRequest="52" HeightRequest="52" CornerRadius="26" FontSize="24" Padding="0"
+                                        BackgroundColor="{DynamicResource TChip}" TextColor="{DynamicResource TAccent}" Clicked="OnChildrenMinus" />
+                                <Label x:Name="ChildrenLabel" Grid.Column="1" FontSize="38" FontAttributes="Bold"
+                                       TextColor="{DynamicResource TAccent}" VerticalOptions="Center" />
+                                <Button Text="+" Grid.Column="2" WidthRequest="52" HeightRequest="52" CornerRadius="26" FontSize="24" Padding="0"
+                                        BackgroundColor="{DynamicResource TChip}" TextColor="{DynamicResource TAccent}" Clicked="OnChildrenPlus" />
+                            </Grid>
+                            <Label Text="Следующий шаг: норма калорий для каждого человека" FontSize="12" TextColor="{DynamicResource TInkMuted}" HorizontalOptions="Center" />
+                        </VerticalStackLayout>
+                    </Border>
+                </VerticalStackLayout>
+
+                <!-- 3. Калории -->
+                <VerticalStackLayout x:Name="Step3" Spacing="12" IsVisible="False">
+                    <Label Text="Считаешь калории?" FontSize="28" FontAttributes="Bold" TextColor="{DynamicResource TInk}" />
+                    <FlexLayout x:Name="CountFlex" Wrap="Wrap" />
+                    <Label x:Name="CountHint" FontSize="12" TextColor="{DynamicResource TInkMuted}" />
+                    <VerticalStackLayout x:Name="PeopleLayout" Spacing="12" />
+                </VerticalStackLayout>
+
+                <!-- 4. Питание и аллергии -->
+                <VerticalStackLayout x:Name="Step4" Spacing="12" IsVisible="False">
+                    <Label Text="Как ты питаешься?" FontSize="28" FontAttributes="Bold" TextColor="{DynamicResource TInk}" />
+                    <FlexLayout x:Name="DietFlex" Wrap="Wrap" />
+                    <Label x:Name="DietHint" FontSize="12" TextColor="{DynamicResource TInkMuted}" />
+                    <Label Text="Есть аллергии?" FontSize="22" FontAttributes="Bold" TextColor="{DynamicResource TInk}" Margin="0,10,0,0" />
+                    <Label Text="Эти продукты не появятся ни в одном блюде" TextColor="{DynamicResource TInkSoft}" />
+                    <FlexLayout x:Name="AllergyFlex" Wrap="Wrap" />
+                </VerticalStackLayout>
+
+                <!-- 5. Приёмы пищи -->
+                <VerticalStackLayout x:Name="Step5" Spacing="12" IsVisible="False">
+                    <Label Text="Сколько приёмов пищи в день?" FontSize="28" FontAttributes="Bold" TextColor="{DynamicResource TInk}"
+                           HorizontalTextAlignment="Center" />
+                    <Label Text="Отметь, что готовишь" TextColor="{DynamicResource TInkSoft}" HorizontalTextAlignment="Center" />
+                    <FlexLayout x:Name="MealsFlex" Wrap="Wrap" JustifyContent="Center" Margin="0,20,0,0" />
+                </VerticalStackLayout>
+
+                <!-- 6. Бюджет -->
+                <VerticalStackLayout x:Name="Step6" Spacing="12" IsVisible="False">
+                    <Label Text="Бюджет на неделю" FontSize="28" FontAttributes="Bold" TextColor="{DynamicResource TInk}" />
+                    <Label Text="Не будем предлагать то, что в него не влезет." TextColor="{DynamicResource TInkSoft}" />
+                    <Label x:Name="BudgetLabel" FontSize="44" FontAttributes="Bold" TextColor="{DynamicResource TAccent}"
+                           HorizontalOptions="Center" Margin="0,16,0,0" />
+                    <Label x:Name="PerPersonLabel" HorizontalOptions="Center" TextColor="{DynamicResource TInkSoft}" />
+                    <Slider x:Name="BudgetSlider" Minimum="1500" Maximum="25000" Value="6500"
+                            MinimumTrackColor="#2E7D32" ThumbColor="#D32F2F" ValueChanged="OnBudgetChanged" />
+                    <Grid ColumnDefinitions="*,*">
+                        <Label Text="1 500 ₽" FontSize="12" TextColor="{DynamicResource TInkMuted}" />
+                        <Label Text="25 000 ₽" Grid.Column="1" FontSize="12" TextColor="{DynamicResource TInkMuted}" HorizontalOptions="End" />
+                    </Grid>
+                </VerticalStackLayout>
+
+                <!-- 7. Стоп-продукты -->
+                <VerticalStackLayout x:Name="Step7" Spacing="12" IsVisible="False">
+                    <Label Text="Что не готовим?" FontSize="28" FontAttributes="Bold" TextColor="{DynamicResource TInk}" />
+                    <Label Text="Продукты, которые просто не любишь. Аллергии учтены отдельно." TextColor="{DynamicResource TInkSoft}" FontSize="13" />
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                        <Entry x:Name="StopEntry" Placeholder="Например, баклажаны" FontSize="14" TextColor="{DynamicResource TInk}" />
+                        <Button Text="+" Grid.Column="1" WidthRequest="48" HeightRequest="48" CornerRadius="24"
+                                BackgroundColor="#2E7D32" TextColor="White" Clicked="OnAddStopClicked" />
+                    </Grid>
+                    <Label x:Name="StopSelectedTitle" Text="ТЫ ИСКЛЮЧИЛ" FontSize="11" FontAttributes="Bold" TextColor="{DynamicResource TInkMuted}" />
+                    <Grid x:Name="StopSelectedGrid" ColumnSpacing="8" RowSpacing="8" />
+                    <Label Text="ЧАСТО ИСКЛЮЧАЮТ" FontSize="11" FontAttributes="Bold" TextColor="{DynamicResource TInkMuted}" />
+                    <Grid x:Name="StopSuggestGrid" ColumnSpacing="8" RowSpacing="8" />
+                    <Label Text="Шаг необязательный, можно пропустить" FontSize="12" TextColor="{DynamicResource TInkMuted}" HorizontalOptions="Center" />
+                </VerticalStackLayout>
+
+                <!-- 8. Что есть дома -->
+                <VerticalStackLayout x:Name="Step8" Spacing="12" IsVisible="False">
+                    <Label Text="Что уже есть дома?" FontSize="28" FontAttributes="Bold" TextColor="{DynamicResource TInk}" />
+                    <Label Text="Отметь продукты и укажи сколько. Мы вычтем их из корзины и постараемся использовать в меню." TextColor="{DynamicResource TInkSoft}" FontSize="13" />
+                    <Entry x:Name="HomeSearch" Placeholder="🔍 Найти продукт" FontSize="14" TextColor="{DynamicResource TInk}" TextChanged="OnHomeSearchChanged" />
+                    <Grid x:Name="HomeGrid" ColumnSpacing="8" RowSpacing="8" />
+                    <Label x:Name="HomeQtyTitle" Text="СКОЛЬКО ДОМА" FontSize="11" FontAttributes="Bold" TextColor="{DynamicResource TInkMuted}" Margin="0,8,0,0" />
+                    <VerticalStackLayout x:Name="HomeQtyLayout" Spacing="8" />
+                    <Label Text="Шаг необязательный, можно пропустить" FontSize="12" TextColor="{DynamicResource TInkMuted}" HorizontalOptions="Center" />
+                </VerticalStackLayout>
+
+                <!-- 9. Кухня -->
+                <VerticalStackLayout x:Name="Step9" Spacing="12" IsVisible="False">
+                    <Label Text="Что есть на кухне?" FontSize="28" FontAttributes="Bold" TextColor="{DynamicResource TInk}" />
+                    <Label Text="Отметь всё, чем реально готовишь. Блюда подберём только под это." TextColor="{DynamicResource TInkSoft}" />
+                    <FlexLayout x:Name="EquipFlex" Wrap="Wrap" Margin="0,8,0,0" />
+                </VerticalStackLayout>
+            </Grid>
+        </ScrollView>
+
+        <VerticalStackLayout Grid.Row="2" Spacing="8">
+            <Label x:Name="ErrorLabel" TextColor="{DynamicResource TDanger}" IsVisible="False" HorizontalOptions="Center" HorizontalTextAlignment="Center" />
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                <Button x:Name="BackButton" Text="Назад" HeightRequest="52" CornerRadius="26" Padding="22,0"
+                        BackgroundColor="{DynamicResource TCard}" TextColor="{DynamicResource TInk}" Clicked="OnBackClicked" />
+                <Button x:Name="NextButton" Grid.Column="1" Text="Дальше" HeightRequest="52" CornerRadius="26"
+                        BackgroundColor="#2E7D32" TextColor="White" FontAttributes="Bold" Clicked="OnNextClicked" />
+            </Grid>
+        </VerticalStackLayout>
+
+        <VerticalStackLayout x:Name="LoadingPanel" Grid.RowSpan="3" IsVisible="False" BackgroundColor="{DynamicResource TBg}"
+                             Spacing="14" VerticalOptions="Fill" Padding="10,120,10,0">
+            <Border BackgroundColor="#2E7D32" StrokeThickness="0" WidthRequest="84" HeightRequest="84" HorizontalOptions="Center">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="26" />
+                </Border.StrokeShape>
+                <Label Text="🥗" FontSize="38" HorizontalOptions="Center" VerticalOptions="Center" />
+            </Border>
+            <Label Text="Собираем твой рацион..." FontSize="24" FontAttributes="Bold" TextColor="{DynamicResource TInk}" HorizontalOptions="Center" />
+            <Label Text="Это займёт пару секунд" TextColor="{DynamicResource TInkSoft}" HorizontalOptions="Center" />
+            <VerticalStackLayout Spacing="14" Margin="20,24,0,0">
+                <Label x:Name="LoadLine1" FontSize="16" TextColor="{DynamicResource TInk}" />
+                <Label x:Name="LoadLine2" FontSize="16" TextColor="{DynamicResource TInk}" />
+                <Label x:Name="LoadLine3" FontSize="16" TextColor="{DynamicResource TInk}" />
+                <Label x:Name="LoadLine4" FontSize="16" TextColor="{DynamicResource TInk}" />
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>

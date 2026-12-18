@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:BudgetMeals"
+             x:Class="BudgetMeals.ShoppingPage"
+             Shell.NavBarIsVisible="False"
+             Shell.TabBarIsVisible="False"
+             BackgroundColor="{DynamicResource TBg}">
+    <Grid RowDefinitions="*,Auto">
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Padding="20,44,20,20" Spacing="14">
+                <Label Text="Корзина" FontSize="28" FontAttributes="Bold" TextColor="{DynamicResource TInk}" />
+
+                <Border BackgroundColor="#2E7D32" StrokeThickness="0" Padding="20">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="24" />
+                    </Border.StrokeShape>
+                    <VerticalStackLayout Spacing="6">
+                        <Label x:Name="CounterLabel" FontSize="30" FontAttributes="Bold" TextColor="White" />
+                        <Label Text="Отмечай, что уже положил в корзину" FontSize="14" TextColor="#C8E6C9" />
+                        <ProgressBar x:Name="BoughtBar" ProgressColor="#FFFFFF" Margin="0,4,0,0" />
+                        <Label x:Name="TotalLabel" FontSize="13" TextColor="#C8E6C9" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <VerticalStackLayout x:Name="GroupsLayout" Spacing="14">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate>
+                            <VerticalStackLayout Spacing="6">
+                                <Grid ColumnDefinitions="*,Auto" Margin="4,0">
+                                    <Label Text="{Binding Title}" FontSize="12" FontAttributes="Bold" TextColor="{DynamicResource TAccent}" />
+                                    <Label Grid.Column="1" Text="{Binding Counter}" FontSize="12" TextColor="{DynamicResource TInkMuted}" />
+                                </Grid>
+                                <Border BackgroundColor="{DynamicResource TCard}" StrokeThickness="0" Padding="10,6">
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="20" />
+                                    </Border.StrokeShape>
+                                    <VerticalStackLayout BindableLayout.ItemsSource="{Binding Items}">
+                                        <BindableLayout.ItemTemplate>
+                                            <DataTemplate>
+                                                <Grid ColumnDefinitions="Auto,Auto,*,Auto,Auto" ColumnSpacing="8" Padding="0,3">
+                                                    <CheckBox Grid.Column="0" IsChecked="{Binding IsBought}" Color="{DynamicResource TAccent}"
+                                                              CheckedChanged="OnCheckChanged" />
+                                                    <Label Grid.Column="1" Text="{Binding Emoji}" FontSize="26" VerticalOptions="Center" />
+                                                    <VerticalStackLayout Grid.Column="2" VerticalOptions="Center">
+                                                        <Label Text="{Binding Name}" FontSize="16" FontAttributes="Bold" TextColor="{DynamicResource TInk}">
+                                                            <Label.Triggers>
+                                                                <DataTrigger TargetType="Label" Binding="{Binding IsBought}" Value="True">
+                                                                    <Setter Property="TextDecorations" Value="Strikethrough" />
+                                                                    <Setter Property="Opacity" Value="0.5" />
+                                                                </DataTrigger>
+                                                            </Label.Triggers>
+                                                        </Label>
+                                                        <Label Text="{Binding DetailText}" FontSize="12" TextColor="{DynamicResource TInkMuted}" />
+                                                        <Label Text="{Binding NoteText}" IsVisible="{Binding HasNote}" FontSize="11" TextColor="{DynamicResource TAccent}" />
+                                                    </VerticalStackLayout>
+                                                    <Label Grid.Column="3" Text="{Binding CostText}" FontSize="14" TextColor="{DynamicResource TDanger}"
+                                                           FontAttributes="Bold" VerticalOptions="Center" />
+                                                    <Button Grid.Column="4" Text="✕" IsVisible="{Binding IsExtra}" WidthRequest="34" HeightRequest="34"
+                                                            CornerRadius="17" Padding="0" FontSize="14" BackgroundColor="{DynamicResource TBg}" TextColor="{DynamicResource TDanger}"
+                                                            VerticalOptions="Center" Clicked="OnDeleteExtra" />
+                                                </Grid>
+                                            </DataTemplate>
+                                        </BindableLayout.ItemTemplate>
+                                    </VerticalStackLayout>
+                                </Border>
+                            </VerticalStackLayout>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+
+                <Label Text="Количество округлено до упаковок: яйца десятками, молоко литрами, хлеб штуками." FontSize="11" TextColor="{DynamicResource TInkMuted}" />
+
+                <Border BackgroundColor="{DynamicResource TCard}" StrokeThickness="0" Padding="16">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="24" />
+                    </Border.StrokeShape>
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="＋ Свой продукт" FontSize="17" FontAttributes="Bold" TextColor="{DynamicResource TInk}" />
+                        <Label Text="Он всегда будет в списке, пока ты его не удалишь. Подойдёт для обязательных покупок." FontSize="12" TextColor="{DynamicResource TInkMuted}" />
+                        <Entry x:Name="ExtraName" Placeholder="Название, например чай" TextColor="{DynamicResource TInk}" />
+                        <FlexLayout x:Name="UnitFlex" Wrap="Wrap" />
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                            <Entry x:Name="ExtraPrice" Placeholder="Цена за единицу, ₽" Keyboard="Numeric" TextColor="{DynamicResource TInk}" />
+                            <HorizontalStackLayout Grid.Column="1" Spacing="6" VerticalOptions="Center">
+                                <Button Text="−" WidthRequest="40" HeightRequest="40" CornerRadius="20" Padding="0"
+                                        BackgroundColor="{DynamicResource TChip}" TextColor="{DynamicResource TAccent}" Clicked="OnQtyMinus" />
+                                <Label x:Name="ExtraQtyLabel" FontSize="16" FontAttributes="Bold" TextColor="{DynamicResource TInk}" VerticalOptions="Center"
+                                       WidthRequest="40" HorizontalTextAlignment="Center" />
+                                <Button Text="+" WidthRequest="40" HeightRequest="40" CornerRadius="20" Padding="0"
+                                        BackgroundColor="{DynamicResource TChip}" TextColor="{DynamicResource TAccent}" Clicked="OnQtyPlus" />
+                            </HorizontalStackLayout>
+                        </Grid>
+                        <Label x:Name="ExtraError" FontSize="12" TextColor="{DynamicResource TDanger}" IsVisible="False" />
+                        <Button Text="Добавить в корзину" HeightRequest="48" CornerRadius="24" BackgroundColor="#2E7D32"
+                                TextColor="White" FontAttributes="Bold" Clicked="OnAddExtra" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Button Text="Сбросить отметки" HeightRequest="50" CornerRadius="25" BackgroundColor="{DynamicResource TCard}"
+                        TextColor="{DynamicResource TDanger}" Clicked="OnResetClicked" />
+            </VerticalStackLayout>
+        </ScrollView>
+        <local:NavBar Grid.Row="1" Active="Shopping" />
+    </Grid>
+</ContentPage>

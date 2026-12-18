@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:BudgetMeals"
+             x:Class="BudgetMeals.ProfilesPage"
+             Shell.NavBarIsVisible="False"
+             Shell.TabBarIsVisible="False"
+             BackgroundColor="{DynamicResource TBg}">
+    <Grid RowDefinitions="*,Auto">
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Padding="20,44,20,20" Spacing="12">
+                <Label Text="Профили" FontSize="28" FontAttributes="Bold" TextColor="{DynamicResource TInk}" />
+                <Label x:Name="IntroLabel" TextColor="{DynamicResource TInkSoft}" />
+
+                <Border x:Name="StatsCard" IsVisible="False" BackgroundColor="#2E7D32" StrokeThickness="0" Padding="18">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="24" />
+                    </Border.StrokeShape>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnOpenStats" />
+                    </Border.GestureRecognizers>
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                        <Label Text="📈" FontSize="30" VerticalOptions="Center" />
+                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
+                            <Label x:Name="StatsTitle" FontSize="17" FontAttributes="Bold" TextColor="White" />
+                            <Label x:Name="StatsSummary" FontSize="13" TextColor="#C8E6C9" />
+                        </VerticalStackLayout>
+                        <Label Grid.Column="2" Text="›" FontSize="24" TextColor="White" VerticalOptions="Center" />
+                    </Grid>
+                </Border>
+
+                <Border x:Name="ThemeCard" IsVisible="False" BackgroundColor="{DynamicResource TCard}" StrokeThickness="0" Padding="16">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="22" />
+                    </Border.StrokeShape>
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                        <Label Text="🌙" FontSize="26" VerticalOptions="Center" />
+                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                            <Label Text="Тёмная тема" FontSize="16" FontAttributes="Bold" TextColor="{DynamicResource TInk}" />
+                            <Label x:Name="ThemeHint" FontSize="12" TextColor="{DynamicResource TInkMuted}" />
+                        </VerticalStackLayout>
+                        <Switch x:Name="ThemeSwitch" Grid.Column="2" OnColor="#2E7D32" Toggled="OnThemeToggled" />
+                    </Grid>
+                </Border>
+
+                <VerticalStackLayout x:Name="ProfilesLayout" Spacing="10">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate>
+                            <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="6">
+                                <Border Grid.Column="0" BackgroundColor="{DynamicResource TCard}" StrokeThickness="0" Padding="14">
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="22" />
+                                    </Border.StrokeShape>
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnProfileTapped" />
+                                    </Border.GestureRecognizers>
+                                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+                                        <Border BackgroundColor="{DynamicResource TBadge}" StrokeThickness="0" WidthRequest="56" HeightRequest="56">
+                                            <Border.StrokeShape>
+                                                <RoundRectangle CornerRadius="28" />
+                                            </Border.StrokeShape>
+                                            <Grid>
+                                                <Label Text="{Binding Avatar}" IsVisible="{Binding ShowEmoji}" FontSize="30"
+                                                       HorizontalOptions="Center" VerticalOptions="Center" />
+                                                <Image Source="{Binding Photo}" IsVisible="{Binding HasPhoto}" Aspect="AspectFill" />
+                                            </Grid>
+                                        </Border>
+                                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
+                                            <Label Text="{Binding Name}" FontSize="18" FontAttributes="Bold" TextColor="{DynamicResource TInk}" />
+                                            <Label Text="{Binding Info}" FontSize="12" TextColor="{DynamicResource TInkMuted}" />
+                                            <Label Text="{Binding ActiveText}" FontSize="12" FontAttributes="Bold" TextColor="{DynamicResource TAccent}" />
+                                        </VerticalStackLayout>
+                                    </Grid>
+                                </Border>
+                                <Button Grid.Column="1" Text="📷" WidthRequest="52" HeightRequest="64" CornerRadius="22"
+                                        BackgroundColor="{DynamicResource TCard}" FontSize="20" Padding="0"
+                                        VerticalOptions="Center" Clicked="OnPhotoForProfile" />
+                                <Button Grid.Column="2" Text="{Binding DeleteText}" WidthRequest="70" HeightRequest="64" CornerRadius="22"
+                                        BackgroundColor="{DynamicResource TCard}" TextColor="{DynamicResource TDanger}" FontSize="14" Padding="0"
+                                        VerticalOptions="Center" Clicked="OnDeleteClicked" />
+                            </Grid>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+
+                <Button x:Name="AddButton" Text="＋ Добавить профиль" HeightRequest="52" CornerRadius="26"
+                        BackgroundColor="#2E7D32" TextColor="White" FontAttributes="Bold" Clicked="OnAddClicked" />
+
+                <Border x:Name="FormPanel" IsVisible="False" BackgroundColor="{DynamicResource TCard}" StrokeThickness="0" Padding="18">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="24" />
+                    </Border.StrokeShape>
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="Новый профиль" FontSize="19" FontAttributes="Bold" TextColor="{DynamicResource TInk}" />
+                        <Entry x:Name="NameEntry" Placeholder="Имя, например Аня или Семья" MaxLength="20" TextColor="{DynamicResource TInk}" />
+                        <Label Text="Выбери аватарку или добавь своё фото" TextColor="{DynamicResource TInkSoft}" />
+                        <FlexLayout x:Name="AvatarFlex" Wrap="Wrap" />
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                            <Button Text="📷 Фото из галереи" HeightRequest="44" CornerRadius="22" BackgroundColor="{DynamicResource TBg}"
+                                    TextColor="{DynamicResource TAccent}" FontAttributes="Bold" Padding="16,0" Clicked="OnPhotoForNew" />
+                            <Label x:Name="PhotoStatus" Grid.Column="1" TextColor="{DynamicResource TAccent}" FontAttributes="Bold" VerticalOptions="Center" />
+                        </Grid>
+                        <Label x:Name="ErrorLabel" TextColor="{DynamicResource TDanger}" IsVisible="False" />
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                            <Button Text="Создать профиль" HeightRequest="50" CornerRadius="25" BackgroundColor="#2E7D32"
+                                    TextColor="White" FontAttributes="Bold" Clicked="OnCreateClicked" />
+                            <Button x:Name="CancelButton" Grid.Column="1" Text="Отмена" HeightRequest="50" CornerRadius="25"
+                                    BackgroundColor="{DynamicResource TBg}" TextColor="{DynamicResource TDanger}" Padding="20,0" Clicked="OnCancelForm" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+        </ScrollView>
+        <local:NavBar Grid.Row="1" Active="Profile" />
+    </Grid>
+</ContentPage>

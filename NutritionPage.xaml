@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:BudgetMeals"
+             x:Class="BudgetMeals.NutritionPage"
+             Shell.NavBarIsVisible="False"
+             Shell.TabBarIsVisible="False"
+             BackgroundColor="{DynamicResource TBg}">
+    <Grid RowDefinitions="*,Auto">
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Padding="20,44,20,20" Spacing="14">
+                <Label Text="‹ Назад" FontSize="16" FontAttributes="Bold" TextColor="{DynamicResource TAccent}">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnBackTapped" />
+                    </Label.GestureRecognizers>
+                </Label>
+                <Label Text="Калории и БЖУ" FontSize="28" FontAttributes="Bold" TextColor="{DynamicResource TInk}" />
+                <Label Text="Весь рацион на неделю. Выбери, для кого считаем:" TextColor="{DynamicResource TInkSoft}" />
+                <FlexLayout x:Name="PersonFlex" Wrap="Wrap" />
+
+                <Border BackgroundColor="#2E7D32" StrokeThickness="0" Padding="20">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="24" />
+                    </Border.StrokeShape>
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="В среднем за день" FontSize="13" TextColor="#C8E6C9" />
+                        <Label x:Name="AvgKcalLabel" FontSize="34" FontAttributes="Bold" TextColor="White" />
+                        <Label x:Name="NormLabel" FontSize="14" TextColor="#C8E6C9" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border BackgroundColor="{DynamicResource TCard}" StrokeThickness="0" Padding="18">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="24" />
+                    </Border.StrokeShape>
+                    <VerticalStackLayout Spacing="12">
+                        <Label Text="Белки, жиры, углеводы" FontSize="17" FontAttributes="Bold" TextColor="{DynamicResource TInk}" />
+
+                        <VerticalStackLayout Spacing="4">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label x:Name="ProteinLabel" FontSize="15" FontAttributes="Bold" TextColor="{DynamicResource TInk}" />
+                                <Label x:Name="ProteinShare" Grid.Column="1" FontSize="14" TextColor="{DynamicResource TAccent}" FontAttributes="Bold" />
+                            </Grid>
+                            <ProgressBar x:Name="ProteinBar" ProgressColor="#2E7D32" />
+                            <Label x:Name="ProteinStatus" FontSize="12" TextColor="{DynamicResource TInkMuted}" />
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Spacing="4">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label x:Name="FatLabel" FontSize="15" FontAttributes="Bold" TextColor="{DynamicResource TInk}" />
+                                <Label x:Name="FatShare" Grid.Column="1" FontSize="14" TextColor="{DynamicResource TDanger}" FontAttributes="Bold" />
+                            </Grid>
+                            <ProgressBar x:Name="FatBar" ProgressColor="#D32F2F" />
+                            <Label x:Name="FatStatus" FontSize="12" TextColor="{DynamicResource TInkMuted}" />
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Spacing="4">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label x:Name="CarbLabel" FontSize="15" FontAttributes="Bold" TextColor="{DynamicResource TInk}" />
+                                <Label x:Name="CarbShare" Grid.Column="1" FontSize="14" TextColor="#E0A100" FontAttributes="Bold" />
+                            </Grid>
+                            <ProgressBar x:Name="CarbBar" ProgressColor="#E0A100" />
+                            <Label x:Name="CarbStatus" FontSize="12" TextColor="{DynamicResource TInkMuted}" />
+                        </VerticalStackLayout>
+
+                        <Label Text="Доля от калорийности. Ориентиры из общих рекомендаций: белки 10-35%, жиры 20-35%, углеводы 45-65%."
+                               FontSize="11" TextColor="{DynamicResource TInkMuted}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Label Text="По приёмам пищи (в среднем за день)" FontSize="18" FontAttributes="Bold" TextColor="{DynamicResource TInk}" Margin="2,6,0,0" />
+                <VerticalStackLayout x:Name="MealsLayout" Spacing="8">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate>
+                            <Border BackgroundColor="{DynamicResource TCard}" StrokeThickness="0" Padding="14">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="18" />
+                                </Border.StrokeShape>
+                                <VerticalStackLayout Spacing="2">
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <Label Text="{Binding Title}" FontSize="16" FontAttributes="Bold" TextColor="{DynamicResource TAccent}" />
+                                        <Label Grid.Column="1" Text="{Binding Main}" FontSize="16" FontAttributes="Bold" TextColor="{DynamicResource TInk}" />
+                                    </Grid>
+                                    <Label Text="{Binding Sub}" FontSize="12" TextColor="{DynamicResource TInkMuted}" />
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+
+                <Label Text="По дням" FontSize="18" FontAttributes="Bold" TextColor="{DynamicResource TInk}" Margin="2,6,0,0" />
+                <VerticalStackLayout x:Name="DaysLayout" Spacing="8">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate>
+                            <Border BackgroundColor="{DynamicResource TCard}" StrokeThickness="0" Padding="14">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="18" />
+                                </Border.StrokeShape>
+                                <VerticalStackLayout Spacing="2">
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <Label Text="{Binding Title}" FontSize="16" FontAttributes="Bold" TextColor="{DynamicResource TAccent}" />
+                                        <Label Grid.Column="1" Text="{Binding Main}" FontSize="16" FontAttributes="Bold" TextColor="{DynamicResource TInk}" />
+                                    </Grid>
+                                    <Label Text="{Binding Sub}" FontSize="12" TextColor="{DynamicResource TInkMuted}" />
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+
+                <Label Text="Расчёт приблизительный: используются средние значения калорийности и БЖУ на 100 г продуктов."
+                       FontSize="11" TextColor="{DynamicResource TInkMuted}" />
+            </VerticalStackLayout>
+        </ScrollView>
+        <local:NavBar Grid.Row="1" Active="Home" />
+    </Grid>
+</ContentPage>

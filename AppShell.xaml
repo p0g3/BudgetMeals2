@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="BudgetMeals.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:BudgetMeals"
+    Shell.FlyoutBehavior="Disabled"
+    Shell.NavBarIsVisible="False"
+    Shell.TabBarIsVisible="False"
+    Title="Умная корзина">
+
+    <ShellContent Title="Профили" Route="Profiles" ContentTemplate="{DataTemplate local:ProfilesPage}" />
+    <ShellContent Title="Умная корзина" Route="Onboarding" ContentTemplate="{DataTemplate local:OnboardingPage}" />
+    <ShellContent Title="Меню" Route="Home" ContentTemplate="{DataTemplate local:MainPage}" />
+    <ShellContent Title="Блюда" Route="Dishes" ContentTemplate="{DataTemplate local:DishesPage}" />
+    <ShellContent Title="Корзина" Route="Shopping" ContentTemplate="{DataTemplate local:ShoppingPage}" />
+    <ShellContent Title="Питание" Route="Nutrition" ContentTemplate="{DataTemplate local:NutritionPage}" />
+    <ShellContent Title="Статистика" Route="Stats" ContentTemplate="{DataTemplate local:StatsPage}" />
+    <ShellContent Title="День" Route="Day" ContentTemplate="{DataTemplate local:DayPage}" />
+</Shell>
